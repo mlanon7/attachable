@@ -44,3 +44,26 @@ nav { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 40px; padding-top: 
 ul { padding-left: 22px; }
 /* Long addresses (the support email) wrap on narrow phones instead of widening the page. */
 p, li, nav a { overflow-wrap: anywhere; }
+
+/* Guide pages and the home page (2026-11-28). Scoped to .guide, so the Privacy and Support pages keep their spacing. */
+.crumb { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+.lead { font-size: 19px; }
+.cta { margin: 36px 0 20px; }
+.cta p { margin-top: 0; }
+.guide ol { padding-left: 24px; }
+.guide li { margin: 4px 0; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--surface); }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid var(--border); overflow-wrap: break-word; }
+th { color: var(--muted); font-weight: 600; }
+/* On a phone each row becomes a card, so nothing scrolls sideways. The column name comes before each value
+   (data-label), and the table roles in the HTML keep it a table for screen readers. */
+@media (max-width: 600px) {
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table { border: 0; background: none; }
+  tr { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+  td { border: 0; padding: 4px 0; }
+  /* The second content line keeps VoiceOver from reading the column name twice. */
+  td::before { content: attr(data-label); content: attr(data-label) / ""; display: block; color: var(--muted); font-size: 13px; }
+}
